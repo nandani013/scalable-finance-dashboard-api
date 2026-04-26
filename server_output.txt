@@ -1,0 +1,15 @@
+
+> scalable-finance-dashboard-api@1.0.0 start
+> node src/server.js
+
+◇ injected env (7) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+MongoDB Connected: localhost
+Redis Connected
+[32minfo[39m: Server running in development mode on port 3000
+[Worker] Started processing job 1 of type send-email
+[Worker] Job Data: {
+  to: 'hello@example.com',
+  subject: 'Final Test',
+  body: 'Queueing works!'
+}
+[Worker - SUCCESS] Job 1 completed! Result: Email sent successfully to hello@example.com
