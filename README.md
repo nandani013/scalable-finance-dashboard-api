@@ -1,96 +1,88 @@
-# Scalable Finance Dashboard API
+# 📊 Scalable Finance Dashboard API
 
-This is a production-ready, highly-scalable backend API for a Finance Dashboard. It uses Node.js, Express, MongoDB (via Mongoose), and Redis.
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io/)
 
-## Features Enforced
+A production-ready, highly-scalable backend API for a Finance Management Dashboard. Built with a focus on performance, security, and automated background processing.
 
-- **Architecture**: Domain-Driven / Modular MVC Structure (Controller-Service-Model).
-- **Security**: Hardened via `helmet`, `cors`, and `joi` input validation protocols. Handled natively with a Redis sliding-window Rate Limiter (100 req/min).
-- **Background Jobs**: Asynchronous resilient execution built on top of `bullmq` with 3-retry exponential backoff logic.
-- **Logging**: Clean HTTP transaction logs configured using `morgan` and structured file/console logging utilizing `winston`.
-- **Global Error Handling**: Failsafes built natively to trap Mongo parsing errors and Joi validation dumps, preventing stack-leaks in production.
+## 🚀 Professional Features
 
-## Environment Configurations
+- **Automated Recurring Transactions**: Uses **BullMQ & Redis** to automatically process recurring income/expenses (e.g., Salary, Rent) in the background.
+- **Advanced Finance Analytics**: Real-time spending insights including **Month-over-Month (MoM) growth**, top category identification, and historical trends using MongoDB Aggregation Pipelines.
+- **Smart Budgeting & Alerts**: Category-specific budget limits with automated **"Over Budget"** detection and alerting.
+- **Production-Grade Pagination**: Robust filtering, sorting, and pagination (limit/page) for handling large-scale financial datasets.
+- **Security Hardened**: 
+    - **XSS & NoSQL Injection Protection**: Automated input sanitization.
+    - **Rate Limiting**: Custom Redis-based sliding window protection.
+    - **JWT Authentication**: Secure stateless authentication flow.
+- **Clean Architecture**: Domain-driven MVC structure with centralized error handling via the `catchAsync` pattern.
+- **Live Documentation**: Interactive API testing suite built with **Swagger UI**.
 
-Copy over `.env.example` to `.env` and configure:
+## 🛠️ Technology Stack
 
-```
-NODE_ENV=development
-PORT=3000
-MONGO_URI=mongodb://localhost:27017/finance_db
-REDIS_HOST=127.0.0.1
-REDIS_PORT=6379
-```
+- **Runtime**: Node.js / Express
+- **Database**: MongoDB (Mongoose)
+- **Queue & Cache**: Redis / BullMQ
+- **Security**: Helmet, CORS, XSS-Clean, JWT
+- **Documentation**: Swagger UI / OpenAPI 3.0
+- **Logging**: Winston & Morgan
 
-**Starting the application:**
-```bash
-npm install
-npm run dev
-```
+## ⚙️ Installation & Setup
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/nandani013/scalable-finance-dashboard-api.git
+   cd scalable-finance-dashboard-api
+   ```
+
+2. **Configure Environment Variables**:
+   Create a `.env` file in the root directory:
+   ```env
+   PORT=3000
+   NODE_ENV=development
+   MONGO_URI=mongodb://localhost:27017/scalable-finance-db
+   REDIS_HOST=127.0.0.1
+   REDIS_PORT=6379
+   JWT_SECRET=your_super_secret_key
+   JWT_EXPIRE=30d
+   ```
+
+3. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+
+4. **Run the Application**:
+   ```bash
+   # Development mode (with nodemon)
+   npm run dev
+   ```
+
+## 📖 API Usage
+
+Access the interactive documentation at:
+`http://localhost:3000/api-docs`
+
+### Key Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/auth/login` | Authenticate & receive JWT |
+| `GET` | `/api/v1/finance` | Get paginated financial records |
+| `POST` | `/api/v1/finance` | Add a new income/expense |
+| `GET` | `/api/v1/finance/summary` | Get balance & budget alerts |
+| `GET` | `/api/v1/finance/analytics` | Deep spending insights |
+| `POST` | `/api/v1/recurring` | Create automated payment rules |
+
+## 🏗️ Architecture
+
+The project follows a modular **Controller-Service-Model** structure:
+- **Controllers**: Handle HTTP requests and responses.
+- **Services**: Contain business logic and database interactions.
+- **Models**: Define data schemas and validation.
+- **Workers**: Handle asynchronous background tasks via BullMQ.
 
 ---
-
-## API Documentation
-
-### Finance Module
-
-**1. Create a Financial Record**
-- **Route**: `POST /api/v1/finance`
-- **Description**: Add a new income or expense log.
-- **Body**:
-  ```json
-  {
-    "userId": "MongoDB_Object_ID",
-    "type": "income",      // 'income' or 'expense'
-    "amount": 5000,
-    "category": "Salary"
-  }
-  ```
-
-**2. List User Records**
-- **Route**: `GET /api/v1/finance/user/:userId`
-- **Description**: Retrieves all recorded entries sorted from newest to oldest.
-
-**3. Fetch Summary**
-- **Route**: `GET /api/v1/finance/summary/:userId`
-- **Description**: Compiles your database rows to compute total Income vs Expenses.
-
----
-
-### Jobs Module
-
-**1. Trigger Dummy Email**
-- **Route**: `POST /api/v1/jobs/email`
-- **Description**: Safely enqueues a background email process into BullMQ.
-- **Body**:
-  ```json
-  {
-    "to": "test@example.com",
-    "subject": "Hello Production",
-    "message": "Welcome aboard!"
-  }
-  ```
-
-**2. Query Last Run Status**
-- **Route**: `GET /api/v1/jobs/:jobId`
-- **Description**: Retrieve active job details, returning memory status (pending/completed/failed) or extracting the fail trace directly from Redis.
-
----
-
-### Responses Example
-
-**Success Response (200 OK)**
-```json
-{
-  "success": true,
-  "data": { ... }
-}
-```
-
-**Error Response (400 Bad Request)**
-```json
-{
-  "code": 400,
-  "message": "Duplicate field value entered"
-}
-```
+Built with ❤️ for performance and scalability.
