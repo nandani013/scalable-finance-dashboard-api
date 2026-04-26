@@ -45,7 +45,7 @@ const scheduleRecurringJob = async () => {
     {},
     {
       repeat: {
-        pattern: '0 0 * * *', // Every day at midnight
+        pattern: '* * * * *', // Every minute (for testing)
       },
     }
   );

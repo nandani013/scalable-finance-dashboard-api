@@ -17,6 +17,9 @@ const getRecords = {
     startDate: Joi.date(),
     endDate: Joi.date(),
     category: Joi.string(),
+    page: Joi.number().integer().min(1),
+    limit: Joi.number().integer().min(1),
+    sort: Joi.string().valid('asc', 'desc'),
   }),
 };
 

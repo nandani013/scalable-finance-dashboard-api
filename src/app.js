@@ -45,6 +45,10 @@ const securitySanitizer = (req, res, next) => {
 // Swagger documentation
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 
+// Body parser
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 // Apply security sanitizer
 app.use(securitySanitizer);
 
@@ -67,9 +71,6 @@ app.use(cors({
   credentials: true
 }));
 
-// Body parser
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
 // Apply rate limiter to all API routes
 app.use('/api/v1', rateLimiter);

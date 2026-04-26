@@ -76,6 +76,12 @@ const getRecordsByUser = async (userId, filters = {}) => {
                       ]
                     }
                   }
+                },
+                {
+                  $group: {
+                    _id: null,
+                    total: { $sum: '$amount' }
+                  }
                 }
               ],
               as: 'catSpending'
